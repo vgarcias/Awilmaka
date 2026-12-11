@@ -99,7 +99,7 @@ jobs:
           $stage = "dist\Awilmaka"
           New-Item -ItemType Directory -Force "$stage\ffmpeg\bin" | Out-Null
           Copy-Item app\target\release\awilmaka.exe $stage
-          Copy-Item app\README.md $stage
+          Copy-Item README.md, README.es.md $stage
           if (Test-Path LICENSE) { Copy-Item LICENSE $stage } else { Copy-Item app\LICENSE $stage }
           Copy-Item "$env:FFMPEG_ROOT\bin\ffmpeg.exe", "$env:FFMPEG_ROOT\bin\ffprobe.exe" "$stage\ffmpeg\bin"
           $lic = Get-ChildItem $env:FFMPEG_ROOT -File | Where-Object { $_.Name -match '^LICENSE' } | Select-Object -First 1
@@ -182,7 +182,7 @@ jobs:
 
       - name: Crear DMG y ZIP
         run: |
-          cp app/README.md dist/
+          cp README.md README.es.md dist/
           if [ -f LICENSE ]; then cp LICENSE dist/; else cp app/LICENSE dist/; fi
           mkdir -p dmg && cp -R dist/Awilmaka.app dmg/ && ln -s /Applications dmg/Applications
           hdiutil create -volname "Awilmaka" -srcfolder dmg -ov -format UDZO "dist/Awilmaka-${VERSION}-macos-universal.dmg"
@@ -230,7 +230,7 @@ jobs:
           cp app/target/release/awilmaka "dist/$NAME/"
           cp packaging/linux/awilmaka.desktop "dist/$NAME/"
           cp app/assets/logo.png "dist/$NAME/awilmaka.png"
-          cp app/README.md "dist/$NAME/"
+          cp README.md README.es.md "dist/$NAME/"
           if [ -f LICENSE ]; then cp LICENSE "dist/$NAME/"; else cp app/LICENSE "dist/$NAME/"; fi
           tar -C dist -czf "dist/$NAME.tar.gz" "$NAME"
 

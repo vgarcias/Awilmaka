@@ -38,7 +38,8 @@ assets = [
     ["target/release/awilmaka", "usr/bin/", "755"],
     ["../packaging/linux/awilmaka.desktop", "usr/share/applications/", "644"],
     ["assets/logo.png", "usr/share/icons/hicolor/512x512/apps/awilmaka.png", "644"],
-    ["README.md", "usr/share/doc/awilmaka/README.md", "644"],
+    ["../README.md", "usr/share/doc/awilmaka/README.md", "644"],
+    ["../README.es.md", "usr/share/doc/awilmaka/README.es.md", "644"],
 ]
 
 [target.'cfg(target_os = "macos")'.dependencies]
