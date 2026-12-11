@@ -12,7 +12,7 @@ use awilmaka::whatsapp as wa;
 use eframe::egui::{self, vec2, Color32, RichText};
 
 /// Texto de la Licencia MIT incluido en el programa.
-const LICENSE_TEXT: &str = include_str!("../../LICENSE");
+const LICENSE_TEXT: &str = include_str!("../../../LICENSE");
 
 impl App {
     pub fn home_page(&mut self, ui: &mut egui::Ui) {
