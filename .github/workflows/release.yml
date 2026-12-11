@@ -60,10 +60,25 @@ jobs:
         working-directory: app
         run: cargo build --release --locked
 
-      - name: Descargar FFmpeg (build "essentials" de gyan.dev)
+      - name: Descargar FFmpeg (BtbN/FFmpeg-Builds, GPL, versión estable más reciente)
         shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          Invoke-WebRequest https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip -OutFile ffmpeg.zip
+          # Elige el build estable "nX.Y" más reciente (no el de la rama master).
+          $asset = gh release view latest -R BtbN/FFmpeg-Builds --json assets --jq '.assets[].name' |
+            Where-Object { $_ -match '^ffmpeg-n([\d.]+)-latest-win64-gpl-[\d.]+\.zip$' } |
+            Sort-Object { [version](($_ -replace '^ffmpeg-n([\d.]+)-.*', '$1')) } -Descending |
+            Select-Object -First 1
+          if ($asset) {
+            gh release download latest -R BtbN/FFmpeg-Builds -p $asset -O ffmpeg.zip
+            $src = "https://github.com/BtbN/FFmpeg-Builds ($asset)"
+          } else {
+            Write-Warning "No se encontró build estable en BtbN; se usa gyan.dev"
+            Invoke-WebRequest https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip -OutFile ffmpeg.zip
+            $src = "https://www.gyan.dev/ffmpeg/builds/ (release essentials)"
+          }
+          "FFMPEG_SOURCE=$src" | Out-File $env:GITHUB_ENV -Append -Encoding utf8
           Expand-Archive ffmpeg.zip -DestinationPath ffmpeg-src
           $root = Get-ChildItem ffmpeg-src -Directory | Select-Object -First 1
           "FFMPEG_ROOT=$($root.FullName)" | Out-File $env:GITHUB_ENV -Append -Encoding utf8
@@ -87,10 +102,12 @@ jobs:
           Copy-Item app\README.md $stage
           if (Test-Path LICENSE) { Copy-Item LICENSE $stage } else { Copy-Item app\LICENSE $stage }
           Copy-Item "$env:FFMPEG_ROOT\bin\ffmpeg.exe", "$env:FFMPEG_ROOT\bin\ffprobe.exe" "$stage\ffmpeg\bin"
-          Copy-Item "$env:FFMPEG_ROOT\LICENSE" "$stage\ffmpeg\LICENSE.txt"
+          $lic = Get-ChildItem $env:FFMPEG_ROOT -File | Where-Object { $_.Name -match '^LICENSE' } | Select-Object -First 1
+          if (-not $lic) { throw "No se encontró la licencia de FFmpeg" }
+          Copy-Item $lic.FullName "$stage\ffmpeg\LICENSE.txt"
           @(
             'FFmpeg se distribuye junto a Awilmaka como programa externo independiente.'
-            'Compilación: https://www.gyan.dev/ffmpeg/builds/ (release essentials)'
+            "Compilación: $env:FFMPEG_SOURCE"
             'Licencia: GPL v3 (ver LICENSE.txt en esta carpeta)'
             'Código fuente de FFmpeg: https://ffmpeg.org/download.html - https://github.com/FFmpeg/FFmpeg'
           ) | Out-File "$stage\ffmpeg\README.txt" -Encoding utf8
