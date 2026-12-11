@@ -1,0 +1,55 @@
+[package]
+name = "awilmaka"
+version = "1.0.0"
+edition = "2021"
+description = "Awilmaka - estudio de stickers animados y videos con audio compatibles con WhatsApp"
+license = "MIT"
+repository = "https://github.com/vgarcias/Awilmaka"
+
+[lib]
+name = "awilmaka"
+path = "src/lib.rs"
+
+[[bin]]
+name = "awilmaka"
+path = "src/main.rs"
+
+[dependencies]
+eframe = "0.38"
+rfd = "0.15"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "gif"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+dirs = "6"
+
+[build-dependencies]
+winresource = "0.1"
+
+[package.metadata.deb]
+name = "awilmaka"
+maintainer = "Victor Garcia Sanchez"
+copyright = "2026, Victor Garcia Sanchez"
+license-file = ["../LICENSE", "0"]
+extended-description = "Estudio de escritorio para crear stickers animados de WhatsApp (WebP) y videos con audio (MP4)."
+section = "graphics"
+priority = "optional"
+depends = "$auto, ffmpeg"
+assets = [
+    ["target/release/awilmaka", "usr/bin/", "755"],
+    ["../packaging/linux/awilmaka.desktop", "usr/share/applications/", "644"],
+    ["assets/logo.png", "usr/share/icons/hicolor/512x512/apps/awilmaka.png", "644"],
+    ["README.md", "usr/share/doc/awilmaka/README.md", "644"],
+]
+
+[target.'cfg(target_os = "macos")'.dependencies]
+winit = "0.30"
+
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+
+[profile.dev]
+opt-level = 1

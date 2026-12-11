@@ -1,0 +1,59 @@
+# ── Rust / Cargo ─────────────────────────────────────────────
+# Artefactos de compilación (≈2.6 GB, binarios .exe/.pdb, fingerprints)
+target/
+**/target/
+# Respaldo de rustfmt
+**/*.rs.bk
+# Datos de cobertura / profiling
+*.profraw
+*.profdata
+# Cargo.lock SÍ se versiona: es una aplicación (binario), no una librería.
+
+# ── Archivos del entorno de construcción con agente ─────────
+# Transcripción de la sesión, logs, costes y estado interno del agente
+agent-session.jsonl
+build-activity.log
+craft.json
+feed.json
+usage.json
+inbox/
+pinned/
+checks/
+capture/
+reference/
+investigation.cany/
+
+# ── Configuración local de Claude Code ──────────────────────
+.claude/settings.local.json
+
+# ── Material privado / de trabajo ───────────────────────────
+# Imágenes adjuntadas durante el desarrollo
+attachments/
+# Capturas y medios de prueba generados por el agente
+app/shots/
+
+# ── Secretos y variables de entorno ─────────────────────────
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ── Sistema operativo ───────────────────────────────────────
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# ── Editores / IDEs ─────────────────────────────────────────
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.iml
+*.swp
+*.swo
+*~
+
+# ── Logs genéricos ──────────────────────────────────────────
+*.log

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Awilmaka
+GenericName=Sticker Studio
+Comment=Crea stickers animados de WhatsApp y videos con audio
+Exec=awilmaka %F
+Icon=awilmaka
+Terminal=false
+Categories=Graphics;AudioVideo;Video;
+MimeType=video/mp4;video/quicktime;video/webm;image/gif;image/png;image/jpeg;image/webp;
+Keywords=sticker;whatsapp;webp;gif;video;
