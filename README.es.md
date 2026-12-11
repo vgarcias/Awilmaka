@@ -73,13 +73,13 @@ Descarga la última versión desde **[Releases](https://github.com/vgarcias/Awil
 
 | Sistema | Archivo | Notas |
 |---|---|---|
-| Windows 10/11 (x64) | `Awilmaka-…-windows-x64-setup.exe` | Instalador. No requiere permisos de administrador. **Incluye FFmpeg.** |
-| Windows (portable) | `Awilmaka-…-windows-x64-portable.zip` | Descomprime y ejecuta `awilmaka.exe`. **Incluye FFmpeg.** |
-| macOS 11+ (Apple Silicon e Intel) | `Awilmaka-…-macos-universal.dmg` | Arrástrala a *Aplicaciones*. Requiere FFmpeg (ver abajo). |
-| Linux (Debian/Ubuntu) | `Awilmaka-…-linux-amd64.deb` | `sudo apt install ./Awilmaka-…-linux-amd64.deb` (instala FFmpeg como dependencia). |
-| Linux (otras distribuciones) | `Awilmaka-…-linux-x86_64.tar.gz` | Binario independiente. Requiere FFmpeg. |
+| Windows 10/11 (x64) | [⬇ Awilmaka-1.0.0-windows-x64-setup.exe](https://github.com/vgarcias/Awilmaka/releases/download/v1.0.0/Awilmaka-1.0.0-windows-x64-setup.exe) | Instalador. No requiere permisos de administrador. **Incluye FFmpeg.** |
+| Windows (portable) | [⬇ Awilmaka-1.0.0-windows-x64-portable.zip](https://github.com/vgarcias/Awilmaka/releases/download/v1.0.0/Awilmaka-1.0.0-windows-x64-portable.zip) | Descomprime y ejecuta `awilmaka.exe`. **Incluye FFmpeg.** |
+| macOS 11+ (Apple Silicon e Intel) | [⬇ Awilmaka-1.0.0-macos-universal.dmg](https://github.com/vgarcias/Awilmaka/releases/download/v1.0.0/Awilmaka-1.0.0-macos-universal.dmg) | Arrástrala a *Aplicaciones*. Requiere FFmpeg (ver abajo). |
+| Linux (Debian/Ubuntu) | [⬇ Awilmaka-1.0.0-linux-amd64.deb](https://github.com/vgarcias/Awilmaka/releases/download/v1.0.0/Awilmaka-1.0.0-linux-amd64.deb) | `sudo apt install ./Awilmaka-1.0.0-linux-amd64.deb` (instala FFmpeg como dependencia). |
+| Linux (otras distribuciones) | [⬇ Awilmaka-1.0.0-linux-x86_64.tar.gz](https://github.com/vgarcias/Awilmaka/releases/download/v1.0.0/Awilmaka-1.0.0-linux-x86_64.tar.gz) | Binario independiente. Requiere FFmpeg. |
 
-Cada versión incluye un archivo `SHA256SUMS.txt` para verificar la descarga.
+Cada versión incluye un archivo [`SHA256SUMS.txt`](https://github.com/vgarcias/Awilmaka/releases/download/v1.0.0/SHA256SUMS.txt) para verificar la descarga.
 
 ### FFmpeg
 
