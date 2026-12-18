@@ -180,6 +180,10 @@ Si lo ejecutas a mano (*Run workflow*), genera los paquetes como artifacts sin p
 
 Todo el procesamiento ocurre en tu equipo. Awilmaka solo guarda tus preferencias y el historial de conversiones en la carpeta de configuración local (`%APPDATA%\Awilmaka`, `~/Library/Application Support/Awilmaka` o `~/.config/Awilmaka`).
 
+## Solicitar cambios
+
+Este repositorio no acepta pull requests. Cualquier cambio, corrección o mejora debe solicitarse mediante un *issue*: [Abrir un issue](https://github.com/vgarcias/Awilmaka/issues/new).
+
 ## Licencia
 
 Awilmaka se distribuye bajo la [Licencia MIT](LICENSE).
