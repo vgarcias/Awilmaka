@@ -182,6 +182,10 @@ Running it manually (*Run workflow*) builds the packages as artifacts without pu
 
 All processing happens on your computer. Awilmaka only stores your preferences and conversion history in the local configuration folder (`%APPDATA%\Awilmaka`, `~/Library/Application Support/Awilmaka` or `~/.config/Awilmaka`).
 
+## Requesting changes
+
+This repository does not accept pull requests. Any change, fix or improvement must be requested through an issue: [Open an issue](https://github.com/vgarcias/Awilmaka/issues/new).
+
 ## License
 
 Awilmaka is released under the [MIT License](LICENSE).
